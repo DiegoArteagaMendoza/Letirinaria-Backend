@@ -1,0 +1,27 @@
+from django.db import models
+from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
+from Vet_Usuarios.queryset import Vet_UsuariosQuerySet
+
+class Vet_Usuarios(AbstractBaseUser, PermissionsMixin):
+    id_usuario = models.AutoField("Codigo registro usuario", primary_key=True)
+    nombre = models.CharField(max_length=50)
+    rut = models.CharField(max_length=12, unique=True)
+    email = models.EmailField(unique=True)
+    tipo = models.BooleanField(default=False) # 0 = vet / 1 = indep
+    estado = models.BooleanField(default=True) # 1 = activo
+    is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['nombre', 'rut']
+    
+    # Vinculación del QuerySet como Manager
+    objects = Vet_UsuariosQuerySet.as_manager()
+    
+    class Meta:
+        db_table = 'VET_Usuarios'
+        verbose_name = 'Usuario'
+        verbose_name_plural = 'Usuarios'
+
+    def __str__(self):
+        return f'{self.nombre} ({self.rut})'

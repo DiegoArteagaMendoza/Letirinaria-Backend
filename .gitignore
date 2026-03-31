@@ -1,0 +1,8 @@
+# archivos x
+flujo.txt
+entrypoint.sh
+.venv
+
+# archivos docker
+docker-compose.yml
+Dockerfile
