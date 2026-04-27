@@ -12,6 +12,7 @@ class Vet_Cobrar(models.Model):
     cita = models.ForeignKey(Vet_Citas, related_name="Cobro_Cita", blank=True, null=True, on_delete=PROTECT)
     tratamiento = models.ForeignKey(Vet_Tratamientos, related_name="Cobro_Tratamiento", blank=True, null=True, on_delete=PROTECT)
     total = models.IntegerField(default=0)
+    rut = models.CharField(max_length=12, unique=True)
     
     vet_usuario = models.ForeignKey(
         settings.AUTH_USER_MODEL,

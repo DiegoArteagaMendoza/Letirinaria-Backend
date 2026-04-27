@@ -60,3 +60,15 @@ def cobros_list_pendientes(request):
     cobros = Vet_Cobrar.objects.listar_cobros_pendientes(usuario_id)
     serializer = Vet_CobrarSerializer(cobros, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+@authentication_classes([CustomJWTAuthentication])
+@permission_classes([IsAuthenticated])
+def cobros_filtrar_cobro_rut_papa_mama(request, rut_papa_mama):
+    usuario_id = request.user.id_usuario
+    cobros = Vet_Cobrar.objects.filtrar_cobro_rut_papa_mama(usuario_id, rut_papa_mama)
+    serializer = Vet_CobrarSerializer(cobros, many=True)
+    if serializer:
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    else:
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

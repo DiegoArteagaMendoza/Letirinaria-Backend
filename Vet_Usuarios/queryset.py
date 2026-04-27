@@ -23,11 +23,12 @@ class Vet_UsuariosQuerySet(models.QuerySet):
         return self.create(email=email, password=password, **extra_fields)
 
     def validar_credenciales(self, email, password):
-        """
-        Busca al usuario y verifica su contraseña usando check_password.
-        """
+        
+        print(email, password)
+        
         try:
             usuario = self.get(email=email)
+            print(usuario)
             if usuario.check_password(password):
                 return usuario
         except models.ObjectDoesNotExist:

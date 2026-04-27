@@ -11,7 +11,8 @@ class Vet_CobrarSerializer(serializers.ModelSerializer):
             'cita',
             'tratamiento',
             'total',
-            'vet_usuario'
+            'vet_usuario',
+            'rut'
         ]
         # Hacemos que la API no exija estos campos, ya que los asignaremos automáticamente en la vista
         read_only_fields = ['id_cobro', 'vet_usuario', 'fecha'] 
