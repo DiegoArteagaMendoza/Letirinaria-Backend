@@ -6,3 +6,8 @@ entrypoint.sh
 # archivos docker
 docker-compose.yml
 Dockerfile
+
+# Python cache y compilados
+**/__pycache__/
+*.py[cod]
+*$py.class
